@@ -22,13 +22,14 @@
 * Clone the repository to a local directory, e.g. on a Debian/Ubuntu system `git clone <URL of respository>`
 * Copy the content of the public key file to the template directory in the cloned repo into the file ssh.key
 * Replace `<your_raspberrypi_fqdn>` with the IP address of your new pi in the file hosts.ini 
-* Test the connection to your pi with
+* Test the connection to your pi with the password you used at the preparation of the SD card of the Pi with the commands:
   * `ssh <your_raspberry_pi_username>@<your_raspberry_pi_hostname>`
   * `ssh <your_raspberry_pi_username>@<your_raspberry_pi_ip_address>`
- and the password you used at the preparation of the SD card of the Pi
 * If the connection works you can upgrade the pi OS to the latest version of the packages on your pi with
   * `ssh <your_raspberry_pi_username>@<your_raspberry_pi_hostname> sudo apt update`
   * `ssh <your_raspberry_pi_username>@<your_raspberry_pi_hostname> sudo apt upgrade`
 * Now run the following commands to prepare your Raspberry
-  * for ansible on your desktop system in the repository directory: `ansible-playbook --inventory-file hosts.ini firstrun.yml -l pib --ask-pass --ask-become-pass`
-  * for ROS2 on your desktop system in the repository directory: `ansible-playbook --inventory-file hosts.ini ros2.yml -l pib`
+  * for ansible on your desktop system in the repository directory: \
+   `ansible-playbook --inventory-file hosts.ini firstrun.yml -l pib --ask-pass --ask-become-pass`
+  * for ROS2 on your desktop system in the repository directory:\
+   `ansible-playbook --inventory-file hosts.ini ros2.yml -l pib`
