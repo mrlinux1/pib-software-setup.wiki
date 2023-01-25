@@ -10,7 +10,7 @@
 * Install imager on your system and start it
 * Choose "Other OS"->"Ubuntu"->"Ubuntu 22.04 server ******(64 bit)******" for the OS
 
-  IMPORTANT: Use the 64bit version. ROS2 can't be installed on a 32bit OS !
+  IMPORTANT: Use the 64bit version. ROS2 can't be installed on a 32bit OS!
 * Choose your SD Card as Target
 * Press CTRL-Shift-X key for advanced settings and provide hostname, username and password, your WiFi SSID and WiFi password
 * Then write the image with this advanced settings
