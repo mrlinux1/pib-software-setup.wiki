@@ -8,7 +8,7 @@
   * for macOS: [Download macOS](https://downloads.raspberrypi.org/imager/imager_latest.dmg)
 * Insert your SD Card. WARNING: Everything will be erased from this card!
 * Install imager on your system and start it
-* Choose "Other OS"->"Ubuntu"->"Ubuntu 22.04 server (64 bit)" for the OS
+* Choose "Other OS"->"Ubuntu"->"Ubuntu 22.04 server ******(64 bit)******" for the OS
 * Choose your SD Card as Target
 * Press CTRL-Shift-X key for advanced settings and provide hostname, username and password, your WiFi SSID and WiFi password
 * Then write the image with this advanced settings
