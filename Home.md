@@ -19,17 +19,13 @@
 
 ## Preparation of your desktop system for ansible
 * Install ansible on your system, e.g. on a Debian/Ubuntu system `apt install ansible`
-* If not yet done, create a ssh key for your user, e.g. on a Debian/Ubuntu system `ssh-keygen -b 4096` and use the defaults
-* Your public key will be at your home directory in `.ssh/id_rsa.pub`
 * Clone the repository to a local directory, e.g. on a Debian/Ubuntu system:
-  * `mkdir -p ~/projects/pib`
+  * `mkdir -p ~/projects/pib` 
   * `cd ~/projects/pib`
   * `git clone https://github.com/pib-rocks/software-setup.git`
 
 ## Prepare the ansible files for your environment
-* Go to the cloned repository `cd ~/projects/pib/software-setup`
-* Copy the content of the public key file to the template directory into the file ssh.key (`cat ~/.ssh/id_rsa.pub > templates/ssh.keys`)
-* Replace `<your_raspberrypi_fqdn>` with the IP address or fullqualified domain name(if your DNS works) of your new pi in the file `hosts.ini` 
+* `ansible-playbook --inventory-file hosts.ini config.yml`
 * Test the connection to your pi with the password you used at the preparation of the SD card of the Pi with the commands:
   * `ssh <your_raspberry_pi_username>@<your_raspberry_pi_hostname>`, e.g. `ssh pib@pib.my.network`
 
@@ -38,12 +34,16 @@
   * `ssh <your_raspberry_pi_username>@<your_raspberry_pi_ip_address>`, e.g. `ssh pib@192.168.XXX.XXX`
   
   Use your user and password you provided in the advanced settings of the rpi-imager
+  If you asked to accept the host key answer `y`
 
   You can exit the connection with `exit` or CTRL-D
 
 * Back on your desktop run the following commands to prepare your Raspberry
 
   * `ansible-playbook --inventory-file hosts.ini firstrun.yml -l pib --ask-pass --ask-become-pass`
+
+  This will prepare all for ansible.
+
   * `ansible-playbook --inventory-file hosts.ini ros2.yml -l pib`
 
 * Now you can log into the pi without password with:
